@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей самой любимой Ангелины ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts with Cyrillic support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Базовые стили и шрифты */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1f0a17 0%, #3d1229 35%, #5c1a38 70%, #2a0e1d 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff5f8;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-script {
+            font-family: 'Marck Script', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Эффект матового стекла (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 192, 203, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 182, 193, 0.1);
+        }
+
+        /* Пульсирующее свечение для сердечка */
+        .heart-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 105, 135, 0.8));
+            animation: pulseHeart 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        /* Анимация тряски при неверном пароле */
+        .shake {
+            animation: shakeAnim 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shakeAnim {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /* Плавное появление */
+        .fade-in {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Фоновый контейнер для летающих сердечек */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear forwards;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Кастомный скроллбар для письма */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 130, 160, 0.4);
+            border-radius: 10px;
+        }
+
+        /* Кнопка с мягким градиентом */
+        .btn-romantic {
+            background: linear-gradient(135deg, #ff5e8e 0%, #d81b60 100%);
+            box-shadow: 0 8px 25px rgba(255, 94, 142, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-romantic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 94, 142, 0.6);
+        }
+        .btn-romantic:active {
+            transform: translateY(0) scale(0.97);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative">
+
+    <!-- Контейнер для фоновых сердечек и блёсток -->
+    <div id="hearts-container"></div>
+
+    <!-- ЭКРАН 1: Ввод пароля -->
+    <main id="password-screen" class="relative z-10 w-full max-w-md fade-in">
+        <div id="password-card" class="glass-card rounded-3xl p-8 sm:p-10 text-center">
+            <!-- Светящееся сердечко -->
+            <div class="mb-6 flex justify-center">
+                <svg class="w-16 h-16 text-pink-400 heart-glow" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <h1 class="font-script text-3xl sm:text-4xl text-pink-200 mb-3 leading-snug">
+                Секретный доступ
+            </h1>
+            <p class="text-pink-100/90 text-base sm:text-lg font-medium mb-8 leading-relaxed">
+                Когда родилась самая красивая принцесса в мире?
+            </p>
+
+            <!-- Поле ввода -->
+            <div class="space-y-4">
+                <input 
+                    type="text" 
+                    id="password-input" 
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="Введи год..."
+                    autocomplete="off"
+                    class="w-full px-5 py-3.5 rounded-2xl bg-white/10 border border-pink-300/30 text-center text-white text-xl tracking-widest placeholder-pink-200/50 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all"
+                >
+                
+                <button 
+                    id="unlock-btn"
+                    class="w-full btn-romantic text-white font-semibold py-3.5 px-6 rounded-2xl text-lg flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>Открыть</span>
+                    <span>❤️</span>
+                </button>
+            </div>
+
+            <!-- Сообщение об ошибке -->
+            <p id="error-msg" class="text-pink-300 text-sm mt-5 h-5 opacity-0 transition-opacity duration-300 font-medium">
+                Не-а, попробуй ещё раз, принцесса 🥺
+            </p>
+        </div>
+    </main>
+
+    <!-- ЭКРАН 2: Любовное письмо (скрыт по умолчанию) -->
+    <main id="letter-screen" class="hidden relative z-10 w-full max-w-2xl my-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-12 text-left relative overflow-hidden">
+            
+            <!-- Декоративные уголки / блёстки -->
+            <div class="text-center mb-6 sm:mb-8">
+                <div class="inline-block mb-3 text-4xl sm:text-5xl heart-glow">💖</div>
+                <h2 class="font-script text-4xl sm:text-5xl text-pink-200 leading-tight mb-2">
+                    Для моей самой любимой Ангелины
+                </h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-pink-400 to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <!-- Памятная карточка и живой счётчик с 22 ноября -->
+            <div class="mb-8 p-5 sm:p-6 rounded-2xl bg-pink-500/10 border border-pink-300/30 text-center shadow-inner">
+                <p class="font-script text-2xl sm:text-3xl text-pink-200 mb-1">
+                    22 ноября — день нашего знакомства ✨
+                </p>
+                <p class="text-xs sm:text-sm text-pink-100/75 mb-4">
+                    С этого дня моя жизнь стала намного счастливее
+                </p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
+                    <div class="bg-white/10 rounded-xl p-2 sm:p-3 border border-pink-200/20">
+                        <div id="count-days" class="text-xl sm:text-2xl font-semibold text-white">0</div>
+                        <div class="text-[10px] sm:text-xs text-pink-200/80 uppercase tracking-wider mt-0.5">дней</div>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2 sm:p-3 border border-pink-200/20">
+                        <div id="count-hours" class="text-xl sm:text-2xl font-semibold text-white">00</div>
+                        <div class="text-[10px] sm:text-xs text-pink-200/80 uppercase tracking-wider mt-0.5">часов</div>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2 sm:p-3 border border-pink-200/20">
+                        <div id="count-minutes" class="text-xl sm:text-2xl font-semibold text-white">00</div>
+                        <div class="text-[10px] sm:text-xs text-pink-200/80 uppercase tracking-wider mt-0.5">минут</div>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2 sm:p-3 border border-pink-200/20">
+                        <div id="count-seconds" class="text-xl sm:text-2xl font-semibold text-pink-300">00</div>
+                        <div class="text-[10px] sm:text-xs text-pink-200/80 uppercase tracking-wider mt-0.5">секунд</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Текст письма -->
+            <div class="space-y-5 text-pink-50/95 text-sm sm:text-base leading-relaxed sm:leading-loose font-normal">
+                <p>
+                    Привет, моя принцесса. Если ты это читаешь, значит, ты открыла это маленькое письмо, которое я сделал специально для тебя. Я просто хотел сказать всё то, что иногда не умею нормально сформулировать вслух или когда туплю и веду себя как полный идиот.
+                </p>
+
+                <p>
+                    С того самого дня, как мы познакомились <span class="text-pink-300 font-semibold">22 ноября</span>, всё вокруг изменилось в лучшую сторону. Этот день навсегда стал для меня одним из самых важных и тёплых в жизни. Именно с 22 ноября рядом со мной появилась ты — человек, без которого я уже просто не представляю свои дни.
+                </p>
+
+                <p>
+                    Знаешь, я прекрасно понимаю, что я тот ещё дурак. Я постоянно косячу, бываю неправ, иногда не подбираю нужных слов или делаю полную фигню, могу задеть тебя или обидеть, даже когда вообще не хотел этого. И каждый раз, когда из-за меня у тебя портится настроение или ты грустишь, мне становится так паршиво на душе, ты бы знала. Мне правда безумно жаль за каждый свой косяк и за каждую глупость, которая приносила тебе хотя бы каплю расстройства.
+                </p>
+
+                <p>
+                    Но несмотря на все мои косяки, я хочу, чтобы ты точно знала одну самую главную вещь: <span class="text-pink-300 font-semibold">ты — самое лучшее, что вообще есть в моей жизни.</span> Честно, я до сих пор иногда не верю, как мне так сильно повезло 22 ноября, что рядом со мной именно ты. Самая красивая, самая добрая, самая нежная и такая настоящая.
+                </p>
+
+                <p>
+                    Я безумно ценю всё в тебе. Твою улыбку, от которой у меня самого сразу становится теплее на душе. Твой смех, твой характер, то, какая ты заботливая и какая ты у меня особенная. Даже твоё терпение к такому дураку, как я — это вообще отдельный подвиг, за который я тебе безмерно благодарен.
+                </p>
+
+                <p>
+                    Мне правда очень важны твои чувства. Я не хочу быть причиной твоих слёз или переживаний — я хочу быть тем, с кем тебе всегда спокойно, весело, тепло и хорошо. Я обещаю, что буду стараться сильнее. Буду учиться понимать тебя лучше, меньше тупить, реже косячить и чаще просто обнимать тебя и говорить, как сильно я тобой дорожу.
+                </p>
+
+                <p class="font-medium text-pink-200 text-base sm:text-lg pt-2">
+                    Спасибо, что ты есть у меня, Ангелина. Я тебя очень-очень сильно люблю. Больше, чем можно написать в одном тексте ❤️
+                </p>
+            </div>
+
+            <!-- Подпись -->
+            <div class="mt-8 text-right font-script text-2xl sm:text-3xl text-pink-300">
+                Твой любимый дурак 🥰
+            </div>
+
+            <!-- Интерактивная кнопка прощения -->
+            <div class="mt-10 pt-8 border-t border-pink-300/20 text-center">
+                <button 
+                    id="forgive-btn"
+                    class="btn-romantic text-white font-semibold py-4 px-8 rounded-2xl text-base sm:text-lg cursor-pointer transition-all duration-300"
+                >
+                    Простить этого дурака 🥺
+                </button>
+                <p id="forgive-response" class="hidden mt-5 text-pink-200 font-medium text-base sm:text-lg fade-in">
+                    Спасибо, что ты есть, Ангелина. С 22 ноября и навсегда ❤️
+                </p>
+            </div>
+
+            <!-- Нижняя панель управления анимацией -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-pink-200/70">
+                <button id="toggle-hearts-btn" class="hover:text-pink-100 underline decoration-pink-300/40 underline-offset-4 cursor-pointer transition">
+                    Выключить сердечки
+                </button>
+                <span>•</span>
+                <button id="burst-hearts-btn" class="hover:text-pink-100 underline decoration-pink-300/40 underline-offset-4 cursor-pointer transition">
+                    Запустить салют из сердец ✨
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Элементы DOM
+        const passwordScreen = document.getElementById('password-screen');
+        const passwordCard = document.getElementById('password-card');
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const errorMsg = document.getElementById('error-msg');
+        const letterScreen = document.getElementById('letter-screen');
+        const forgiveBtn = document.getElementById('forgive-btn');
+        const forgiveResponse = document.getElementById('forgive-response');
+        const heartsContainer = document.getElementById('hearts-container');
+        const toggleHeartsBtn = document.getElementById('toggle-hearts-btn');
+        const burstHeartsBtn = document.getElementById('burst-hearts-btn');
+
+        // Элементы счётчика с 22 ноября
+        const countDays = document.getElementById('count-days');
+        const countHours = document.getElementById('count-hours');
+        const countMinutes = document.getElementById('count-minutes');
+        const countSeconds = document.getElementById('count-seconds');
+
+        const CORRECT_PASSWORD = '2010';
+        let heartsActive = true;
+        let heartInterval = null;
+        const heartSymbols = ['❤️', '💖', '💗', '💕', '✨', '🌸', '💓'];
+
+        // Живой счётчик времени с ближайшего прошедшего 22 ноября
+        function updateLoveCounter() {
+            const now = new Date();
+            let year = now.getFullYear();
+            let startDate = new Date(year, 10, 22, 0, 0, 0); // 10 = ноябрь (месяцы с 0)
+
+            // Если сегодня ещё до 22 ноября, берём 22 ноября прошлого года
+            if (now < startDate) {
+                startDate = new Date(year - 1, 10, 22, 0, 0, 0);
+            }
+
+            const diffMs = Math.max(0, now - startDate);
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            countDays.textContent = days;
+            countHours.textContent = String(hours).padStart(2, '0');
+            countMinutes.textContent = String(minutes).padStart(2, '0');
+            countSeconds.textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Запуск фоновых сердечек
+        function startBackgroundHearts() {
+            if (heartInterval) clearInterval(heartInterval);
+            heartInterval = setInterval(() => {
+                if (heartsActive) {
+                    createFloatingHeart(false);
+                }
+            }, 600);
+        }
+
+        // Салют из сердечек
+        function launchHeartBurst(count = 35) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    createFloatingHeart(true);
+                }, i * 50);
+            }
+        }
+
+        // Проверка пароля
+        function checkPassword() {
+            const entered = passwordInput.value.trim();
+
+            if (entered === CORRECT_PASSWORD) {
+                // Успешный вход
+                errorMsg.style.opacity = '0';
+                passwordScreen.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                passwordScreen.style.opacity = '0';
+                passwordScreen.style.transform = 'scale(0.95)';
+
+                launchHeartBurst(45);
+
+                setTimeout(() => {
+                    passwordScreen.classList.add('hidden');
+                    letterScreen.classList.remove('hidden');
+                    letterScreen.classList.add('fade-in');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 600);
+            } else {
+                // Неверный пароль: тряска и подсказка
+                passwordCard.classList.remove('shake');
+                void passwordCard.offsetWidth; // Перезапуск анимации
+                passwordCard.classList.add('shake');
+                errorMsg.style.opacity = '1';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        // Обработчики событий
+        unlockBtn.addEventListener('click', checkPassword);
+
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Кнопка "Простить этого дурака"
+        forgiveBtn.addEventListener('click', () => {
+            forgiveBtn.textContent = 'Обнимаю крепко! ❤️';
+            forgiveBtn.classList.remove('btn-romantic');
+            forgiveBtn.classList.add('bg-pink-500/30', 'border', 'border-pink-300/50', 'cursor-default');
+            forgiveBtn.disabled = true;
+            forgiveResponse.classList.remove('hidden');
+            launchHeartBurst(60);
+        });
+
+        // Переключение фоновых сердечек
+        toggleHeartsBtn.addEventListener('click', () => {
+            heartsActive = !heartsActive;
+            toggleHeartsBtn.textContent = heartsActive ? 'Выключить сердечки' : 'Включить сердечки';
+        });
+
+        // Повторный салют из сердечек
+        burstHeartsBtn.addEventListener('click', () => {
+            launchHeartBurst(35);
+        });
+
+        // Старт при загрузке
+        window.addEventListener('load', () => {
+            updateLoveCounter();
+            setInterval(updateLoveCounter, 1000);
+            startBackgroundHearts();
+            // Несколько сердечек сразу для красоты
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => createFloatingHeart(false), i * 300);
+            }
+        });
+    </script>
+</body>
+</html>
